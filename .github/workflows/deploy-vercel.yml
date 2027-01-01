@@ -32,15 +32,15 @@ jobs:
 
       - name: Link Vercel project
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::The 'vercel cont' environment must define the VERCEL_TOKEN secret."
+            echo "::error::The 'vercel cont' environment must define the VERCEL secret."
             exit 1
           fi
           npx --yes vercel@69.12.0 link --yes --project alder-fintech --token "$VERCEL_TOKEN"
 
       - name: Deploy production
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL }}
         run: npx --yes vercel@69.12.0 deploy --prod --yes --token "$VERCEL_TOKEN"
